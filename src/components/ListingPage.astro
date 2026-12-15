@@ -1,0 +1,45 @@
+---
+import type { GuideEntry } from '../data/guide';
+import HistoryCard from './HistoryCard.astro';
+import PageIntro from './PageIntro.astro';
+import SiteFooter from './SiteFooter.astro';
+import SiteHeader from './SiteHeader.astro';
+
+interface Props {
+  active: 'landmarks' | 'festivals';
+  eyebrow: string;
+  title: string;
+  emphasis: string;
+  description: string;
+  items: GuideEntry[];
+  nextHref: string;
+  nextLabel: string;
+}
+
+const { active, eyebrow, title, emphasis, description, items, nextHref, nextLabel } = Astro.props;
+---
+<SiteHeader active={active} />
+<main id="top">
+  <PageIntro
+    eyebrow={eyebrow}
+    title={title}
+    emphasis={emphasis}
+    description={description}
+    ctaHref="#destinations"
+    ctaLabel={`explore the ${active}`}
+  />
+  <section class="story-section" id="destinations" aria-label={active}>
+    <header class="story-section-head">
+      <p>discover / {active}</p>
+      <p>select a photo to read the story behind each place.</p>
+    </header>
+    <div class:list={['story-grid', `story-grid-${active}`]}>
+      {items.map((item) => <HistoryCard item={item} />)}
+    </div>
+  </section>
+  <section class="category-next" aria-label="Explore another category">
+    <p>keep exploring Camiguin</p>
+    <a href={nextHref}>{nextLabel} <span aria-hidden="true">↗</span></a>
+  </section>
+</main>
+<SiteFooter />

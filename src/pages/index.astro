@@ -1,14 +1,77 @@
 ---
-import "../styles/site.css";
 import BaseLayout from '../layout/BaseLayout.astro';
-import Hero from './index/sections/_hero.astro';
-import About from './index/sections/_about.astro';
-import Services from './index/sections/_services.astro';
-import Contact from './index/sections/_contact.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
 ---
-<BaseLayout title="Jose Charls Busico | Portfolio">
-  <Hero />
-  <About />
-  <Services />
-  <Contact />
+<BaseLayout
+  title="Camiguin Island | Island Born of Fire"
+  description="A field guide to Camiguin Island’s landmarks, Lanzones Festival, Panaad pilgrimage, and visitor essentials."
+>
+  <SiteHeader active="home" />
+  <main id="top">
+    <section class="home-hero">
+      <div class="home-copy">
+        <p class="eyebrow"><span>9.17° n / 124.72° e</span><span>Camiguin, Philippines</span></p>
+        <h1>island born<br />of <em>fire.</em></h1>
+        <p class="home-lead">A field guide to Camiguin—where volcanic landscapes, a sunken cemetery, a harvest festival, and a Holy Week pilgrimage shape the island’s story.</p>
+        <div class="home-actions">
+          <a class="button-primary" href="/landmarks/">explore the landmarks <span aria-hidden="true">↗</span></a>
+          <a class="text-cta" href="/festivals/">meet the festivals <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <figure class="home-art">
+        <img src="/images/camiguin-island.jpg" alt="Camiguin Island seen across the Bohol Sea." width="2000" height="1333" fetchpriority="high" />
+        <figcaption>
+          <span>Camiguin Island · Bohol Sea</span>
+          <span>photo: <a href="https://commons.wikimedia.org/wiki/File:Camiguin_across_Bohol_Sea.jpg" target="_blank" rel="noreferrer">P199</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noreferrer">CC BY-SA 3.0</a></span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <div class="home-ribbon" aria-label="Camiguin guide highlights">
+      <span>volcanic highlands</span><i aria-hidden="true">✦</i>
+      <span>historic Catarman</span><i aria-hidden="true">✦</i>
+      <span>lanzones harvest</span><i aria-hidden="true">✦</i>
+      <span>island pilgrimage</span>
+    </div>
+
+    <section class="home-start">
+      <header class="section-heading">
+        <p>start your field guide</p>
+        <h2>where would you<br />like to begin?</h2>
+      </header>
+      <div class="category-grid">
+        <a class="category-card" href="/landmarks/">
+          <figure>
+            <img src="/images/sunken-cemetery.jpg" alt="The cross above Camiguin’s Sunken Cemetery at sunset." width="1502" height="2002" loading="lazy" />
+            <figcaption>01 / heritage + landscape</figcaption>
+          </figure>
+          <div>
+            <p>four landmarks / one island</p>
+            <h3>landmarks</h3>
+            <span>explore the places <b aria-hidden="true">↗</b></span>
+          </div>
+        </a>
+        <a class="category-card" href="/festivals/">
+          <figure>
+            <img src="/images/lanzones-festival.jpg" alt="A Lanzones Festival performer holding a display of the fruit." width="3600" height="2400" loading="lazy" />
+            <figcaption>02 / harvest + devotion</figcaption>
+          </figure>
+          <div>
+            <p>two traditions / two seasons</p>
+            <h3>festivals</h3>
+            <span>meet the celebrations <b aria-hidden="true">↗</b></span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="home-note">
+      <p class="eyebrow"><span>one island</span><span>many ways to explore</span></p>
+      <h2>follow the land’s<br /><em>stories.</em></h2>
+      <p>Plan your route from old Catarman to Mambajao, then check boat access and seasonal event dates with local tourism before you go.</p>
+      <a class="button-outline" href="/contact">plan a thoughtful visit <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+  <SiteFooter />
 </BaseLayout>

@@ -1,0 +1,18 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  emphasis: string;
+  description: string;
+  ctaHref: string;
+  ctaLabel: string;
+}
+
+const { eyebrow, title, emphasis, description, ctaHref, ctaLabel } = Astro.props;
+---
+<section class="page-intro">
+  <p class="eyebrow"><span>{eyebrow}</span><span>Camiguin Island</span></p>
+  <h1>{title} <em>{emphasis}</em></h1>
+  <p class="intro-copy">{description}</p>
+  <a class="text-cta" href={ctaHref}>{ctaLabel} <span aria-hidden="true">↓</span></a>
+</section>

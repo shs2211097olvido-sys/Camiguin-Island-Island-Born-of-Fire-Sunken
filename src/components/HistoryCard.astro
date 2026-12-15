@@ -1,0 +1,68 @@
+---
+import type { GuideEntry } from '../data/guide';
+
+interface Props {
+  item: GuideEntry;
+}
+
+const { item } = Astro.props;
+const dialogId = `history-${item.id}`;
+---
+<article class:list={['story-card', `story-card-${item.kind}`]}>
+  <figure class="story-visual">
+    <button class="history-trigger" type="button" aria-label={`View the history of ${item.name}`} aria-controls={dialogId} data-history-trigger={dialogId}>
+      <img src={item.image} alt={item.alt} width={item.width} height={item.height} loading="lazy" decoding="async" />
+      <span>view the history <b aria-hidden="true">↗</b></span>
+    </button>
+    <figcaption class="photo-credit">
+      photo: <a href={item.photoPage} target="_blank" rel="noreferrer">{item.photo}</a>
+      · <a href={item.licenseUrl} target="_blank" rel="noreferrer">{item.license} ↗</a>
+    </figcaption>
+  </figure>
+  <div class="story-copy">
+    <p class="story-kicker"><span>{item.number}</span> {item.place} · {item.tag}</p>
+    <h2>{item.name}</h2>
+    <p>{item.summary}</p>
+  </div>
+
+  <dialog class="history-dialog" id={dialogId} aria-labelledby={`${dialogId}-title`}>
+    <div class="dialog-layout">
+      <figure class="dialog-visual">
+        <img src={item.image} alt={item.alt} width={item.width} height={item.height} />
+        <figcaption>
+          <span>field notes / Camiguin, Philippines</span>
+          <span>photo: <a href={item.photoPage} target="_blank" rel="noreferrer">{item.photo}</a> · {item.license}</span>
+        </figcaption>
+      </figure>
+      <div class="dialog-copy">
+        <button class="dialog-close" type="button" data-close-history aria-label="Close history">×</button>
+        <p class="story-kicker"><span>{item.number}</span> {item.place} · {item.tag}</p>
+        <h2 id={`${dialogId}-title`}>{item.detailTitle}</h2>
+        {item.history.map((paragraph) => <p>{paragraph}</p>)}
+        <dl class="fact-grid">
+          {item.facts.map((fact) => (
+            <div><dt>{fact.label}</dt><dd>{fact.value}</dd></div>
+          ))}
+        </dl>
+        <p class="reading-label">further reading</p>
+        <div class="reading-links">
+          {item.sources.map((source) => <a href={source.href} target="_blank" rel="noreferrer">{source.label} ↗</a>)}
+        </div>
+      </div>
+    </div>
+  </dialog>
+</article>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-history-trigger]').forEach((trigger) => {
+    const dialogId = trigger.dataset.historyTrigger;
+    const dialog = dialogId ? document.getElementById(dialogId) : null;
+    if (!(dialog instanceof HTMLDialogElement)) return;
+
+    trigger.addEventListener('click', () => dialog.showModal());
+    dialog.querySelector('[data-close-history]')?.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+  });
+</script>

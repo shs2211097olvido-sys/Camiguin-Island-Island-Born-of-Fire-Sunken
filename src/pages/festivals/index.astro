@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../../layout/BaseLayout.astro';
+import ListingPage from '../../components/ListingPage.astro';
+import { festivals } from '../../data/guide';
+---
+<BaseLayout
+  title="Festivals | Camiguin Island"
+  description="Learn about Camiguin’s Lanzones Festival harvest celebration and Panaad sa Camiguin Holy Week pilgrimage."
+>
+  <ListingPage
+    active="festivals"
+    eyebrow="festivals"
+    title="fruit, faith,"
+    emphasis="and vows."
+    description="Meet Camiguin’s harvest celebration and Holy Week pilgrimage—two traditions rooted in the island’s fruit, faith, and communities."
+    items={festivals}
+    nextHref="/landmarks/"
+    nextLabel="explore the landmarks"
+  />
+</BaseLayout>

@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../../layout/BaseLayout.astro';
+import ListingPage from '../../components/ListingPage.astro';
+import { landmarks } from '../../data/guide';
+---
+<BaseLayout
+  title="Landmarks | Camiguin Island"
+  description="Explore the Sunken Cemetery, Old Gui-ob Church Ruins, Katibawasan Falls, and White Island in Camiguin."
+>
+  <ListingPage
+    active="landmarks"
+    eyebrow="landmarks"
+    title="places shaped by"
+    emphasis="fire."
+    description="Four places, two towns, and stories written into Camiguin’s volcanic landscape—from the ruins of old Catarman to a waterfall in the forested highlands."
+    items={landmarks}
+    nextHref="/festivals/"
+    nextLabel="see the festivals"
+  />
+</BaseLayout>

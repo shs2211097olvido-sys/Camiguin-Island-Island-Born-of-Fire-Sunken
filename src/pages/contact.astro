@@ -1,0 +1,64 @@
+---
+import BaseLayout from '../layout/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+---
+<BaseLayout
+  title="Plan a Visit | Camiguin Island"
+  description="Practical visitor notes for getting around Camiguin, visiting White Island, and planning for the island’s seasonal festivals."
+>
+  <SiteHeader active="visit" />
+  <main id="top">
+    <PageIntro
+      eyebrow="visitor guide / tourism desk"
+      title="make room"
+      emphasis="for wonder."
+      description="Plan a thoughtful visit with practical route guidance, seasonal notes, and links to local tourism information."
+      ctaHref="#visitor-guide"
+      ctaLabel="plan your visit"
+    />
+
+    <section class="visitor-section" id="visitor-guide">
+      <div class="visitor-heading">
+        <p class="eyebrow"><span>practical visitor information</span><span>Camiguin Island</span></p>
+        <h2>the essentials<br /><em>before you go.</em></h2>
+        <p>Camiguin’s sights are spread between the island’s towns, forested interior, and offshore waters. Confirm transport and site access locally before setting out.</p>
+      </div>
+      <div class="visitor-grid">
+        <article class="visitor-note">
+          <p>01 / getting here</p>
+          <h3>connect through<br />Balingoan.</h3>
+          <p>Ferry service connects Balingoan Port in Misamis Oriental with Benoni Port on Camiguin. Sailing times and availability can change, so confirm the current schedule with the operator before traveling.</p>
+          <a href="https://camiguin.gov.ph/" target="_blank" rel="noreferrer">Camiguin Provincial Government ↗</a>
+        </article>
+        <article class="visitor-note">
+          <p>02 / island route</p>
+          <h3>group nearby<br />places.</h3>
+          <p>Pair the Sunken Cemetery and Old Gui-ob Church Ruins in Catarman. Katibawasan Falls is inland near Mambajao; White Island requires a separate boat trip from the Agoho area.</p>
+          <a href="https://camiguin.gov.ph/where-to-go/" target="_blank" rel="noreferrer">official destination guide ↗</a>
+        </article>
+        <article class="visitor-note">
+          <p>03 / festival season</p>
+          <h3>choose your<br />season.</h3>
+          <p>Lanzones Festival is held in October, while Panaad is observed during Holy Week. Festival dates and programs vary by year; check current announcements before booking.</p>
+          <a href="/festivals/">read the festival histories ↗</a>
+        </article>
+        <article class="visitor-note">
+          <p>04 / care for place</p>
+          <h3>leave room<br />for respect.</h3>
+          <p>The cemetery, church ruins, and pilgrimage route are heritage and devotional places. Follow local instructions, give worshippers space, and take all litter with you.</p>
+          <a href="/landmarks/">explore Camiguin’s landmarks ↗</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="visitor-contact">
+      <p class="eyebrow"><span>local information</span><span>check before you go</span></p>
+      <h2>ask locally.<br /><em>travel well.</em></h2>
+      <p>For current ferry access, boat trips, site conditions, and festival programs, use the Camiguin Provincial Government’s visitor information.</p>
+      <a class="button-outline" href="https://camiguin.gov.ph/" target="_blank" rel="noreferrer">visit Camiguin’s official website <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+  <SiteFooter />
+</BaseLayout>
